@@ -1,8 +1,3 @@
-title: JTB Examples
-author:
-- Paul Gier <pgier at redhat.com>
-date: January 04 2008
-
 # JTB Examples
 
 If you want to use JavaCC in combination with JTB, simply copy the following snippet into your POM and adjust the goal configuration where the default values do not fit your needs. A list of all configuration options can be seen on the [`jtb-javacc`](../jtb-javacc-mojo.html) goal page.

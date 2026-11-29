@@ -1,8 +1,3 @@
-title: JavaCC Examples
-author:
-- Paul Gier <pgier at redhat.com>
-date: January 04 2008
-
 # JavaCC Examples
 
 This page provides examples of how to use the `javacc` goal.
