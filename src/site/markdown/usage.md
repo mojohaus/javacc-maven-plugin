@@ -1,8 +1,3 @@
-title: Usage
-author:
-- Paul Gier <pgier at redhat.com>
-date: January 04 2008
-
 # Usage
 
 The JavaCC Plugin can both generate parsers from grammars and output a textual documentation of the grammars. The sections below should help you to get started. If you have problems using the plugin, please feel free to post your question to the [user mailing list](./mailing-lists.html).

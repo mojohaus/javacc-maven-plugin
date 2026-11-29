@@ -1,11 +1,3 @@
-title: Introduction
-author:
-- <jruiz@exist.com>
-- Jesse McConnell <jesse.mcconnell@gmail.com>
-- Tim Pizey <timp At paneris.org>
-- Paul Gier <pgier at redhat.com>
-date: February 09 2008
-
 # JavaCC Maven Plugin
 
 This plugin uses the JavaCC parser generator to process JavaCC grammar files and generate the appropriate Java source files. For general information about JavaCC, see the [JavaCC](https://javacc.github.io/javacc/) web site.

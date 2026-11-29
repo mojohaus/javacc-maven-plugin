@@ -1,8 +1,3 @@
-title: JJTree Examples
-author:
-- Paul Gier <pgier at redhat.com>
-date: January 04 2008
-
 # JJTree Examples
 
 If you want to use JavaCC in combination with JJTree, simply copy the following snippet into your POM and adjust the goal configuration where the default values do not fit your needs. A list of all configuration options can be seen on the [`jjtree-javacc`](../jjtree-javacc-mojo.html) goal page.
