@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import org.codehaus.plexus.util.cli.StreamConsumer;
+import org.javacc.jjdoc.JJDocMain;
 
 /**
  * Provides a facade for the mojos to invoke JJDoc.
@@ -152,7 +153,7 @@ class JJDoc extends ToolFacade {
 
         // fork jjdoc because of calls to System.exit()
         ForkedJvm jvm = new ForkedJvm();
-        jvm.setMainClass(org.javacc.jjdoc.JJDocMain.class);
+        jvm.setMainClass(JJDocMain.class);
         jvm.addArguments(args);
         jvm.setSystemOut(new MojoLogStreamConsumer(false));
         jvm.setSystemErr(new MojoLogStreamConsumer(true));
