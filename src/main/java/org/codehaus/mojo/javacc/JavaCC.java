@@ -24,6 +24,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import org.javacc.parser.Main;
+
 /**
  * Provides a facade for the mojos to invoke JavaCC.
  *
@@ -447,7 +449,7 @@ class JavaCC extends ToolFacade {
         // JavaCC keeps its state in static fields, so only one run per class loader may be active at a time. The
         // mojo is thread-safe and a parallel build (-T) executes it for several modules at once.
         synchronized (IN_PROCESS_LOCK) {
-            return org.javacc.parser.Main.mainProgram(args);
+            return Main.mainProgram(args);
         }
     }
 
