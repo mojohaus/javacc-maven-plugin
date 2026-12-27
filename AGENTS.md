@@ -1,8 +1,5 @@
 # Agent guide for javacc-maven-plugin
 
-This file is for automated agents and human contributors working on this repository. It records
-what the code and the POMs do not make obvious.
-
 ## Layout
 
 - One module with goals for four tools, in `org.codehaus.mojo.javacc`: `javacc` (`JavaCCMojo`),
@@ -16,10 +13,7 @@ what the code and the POMs do not make obvious.
 ## Build gates
 
 - Main code must use the Java 8 API: mojo-parent sets `maven.compiler.release` to 8.
-- Spotless runs on JDK 17 and later only. It applies the formatting in `process-sources` on a local
-  build and checks it when the `CI` environment variable is set. It formats Java with
-  palantir-java-format and also reformats Markdown, so run `mvn spotless:apply` after editing the
-  README or this file.
+- On JDK 17+, `process-sources` formats Java (palantir-java-format) and Markdown locally and checks them when `CI` is set. Run `mvn spotless:apply` after Markdown edits.
 - The plugin compiles against the Maven 3.9.x release in `mavenVersion` and declares a literal
   `<prerequisites><maven>3.9.0</maven>`; keep the two apart, so raising `mavenVersion` does not
   raise the prerequisite. Building the plugin itself needs the Maven version in
@@ -30,6 +24,9 @@ what the code and the POMs do not make obvious.
   the push event.
 
 ## Unit tests
+
+For generator changes, use a small grammar and check that the generated parser compiles and handles
+the affected input.
 
 - Unit tests use JUnit 5, in `src/test/java`; `MainStub` stands in for a tool's `Main` class and the grammars
   are in `src/test/resources`.
@@ -46,8 +43,7 @@ what the code and the POMs do not make obvious.
   ```shell
   mvn -B verify -Dinvoker.test=javacc-basic,jjdoc-basic-standalone
   ```
-- They run in parallel, one per CPU core (`invoker.parallelThreads` 1C), so a test must not depend
-  on another test's output.
+- Keep fixtures independent. Invoker runs one test per core (`invoker.parallelThreads` 1C).
 - The forked builds get `JAVA_TOOL_OPTIONS=-XX:TieredStopAtLevel=1 -XX:+UseSerialGC`, so every JVM
   prints a `Picked up JAVA_TOOL_OPTIONS` line on stderr.
 - Write `verify.groovy` as `assert` statements. Invoker fails a script whose last expression is
@@ -62,8 +58,7 @@ what the code and the POMs do not make obvious.
 
 ## Documentation updates
 
-A change that users or contributors can notice ships with the documentation it affects, in the
-same pull request. A refactor with no visible effect needs none.
+Update affected docs in the same PR for user or contributor changes. Internal refactors need no docs.
 
 - A new goal or parameter, or a changed default: the mojo Javadoc, which becomes the goal page, and
   the goal list in `src/site/markdown/index.md`.
@@ -72,16 +67,13 @@ same pull request. A refactor with no visible effect needs none.
   are plain Markdown; the first plugin declaration in `usage.md` writes the version as
   `<version><!-- latest release --></version>` and the examples leave it out, so they never go
   stale.
-- A page added, removed or renamed: the menu in `src/site/site.xml`. Never rename a published page;
-  its URL is linked from elsewhere.
-- The Maven or Java requirement, or how to build and release: `README.md`.
-- A new convention, build gate or test fixture: this file.
+- Update the menu in `src/site/site.xml` when pages change. Preserve published URLs.
+- Keep requirements, build and release steps in `README.md`.
+- Record new conventions, gates and fixtures here.
 
 Check the result with `mvn site` and open `target/site/index.html`.
 
 ## Pull requests
 
-- Pull requests are squash- or rebase-merged; merge commits are disabled. Release Drafter builds
-  the release notes from the titles and labels, so the title should describe the change for a
-  user.
+- Squash or rebase only. Release Drafter uses PR titles and labels, so describe the change for users.
 
