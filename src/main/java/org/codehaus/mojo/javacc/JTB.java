@@ -568,7 +568,7 @@ class JTB extends ToolFacade {
                         getLog().error("Failed to delete original JTB output file: " + sourceFile);
                     }
                 } catch (Exception e) {
-                    throw new IOException("Failed to move JTB output file: " + sourceFile + " -> " + targetDir);
+                    throw new IOException("Failed to move JTB output file: " + sourceFile + " -> " + targetDir, e);
                 }
             }
         }
