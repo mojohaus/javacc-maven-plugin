@@ -269,27 +269,22 @@ class ForkedJvm {
      * @return The command line used to fork the JVM, never <code>null</code>.
      */
     private Commandline createCommandLine() {
-        /*
-         * NOTE: This method is designed to work with plexus-utils:1.1 which is used by all Maven versions before 2.0.6
-         * regardless of our plugin dependency. Therefore, we use setWorkingDirectory(String) rather than
-         * setWorkingDirectory(File) and addArguments() rather than createArg().
-         */
-
         Commandline cli = new Commandline();
 
         cli.setExecutable(this.executable);
 
         if (this.workingDirectory != null) {
-            cli.setWorkingDirectory(this.workingDirectory.getAbsolutePath());
+            cli.setWorkingDirectory(this.workingDirectory);
         }
 
         String classPath = String.join(File.pathSeparator, classPathEntries);
         if (classPath.length() > 0) {
-            cli.addArguments(new String[] {"-cp", classPath});
+            cli.createArg().setValue("-cp");
+            cli.createArg().setValue(classPath);
         }
 
         if (this.mainClass != null && this.mainClass.length() > 0) {
-            cli.addArguments(new String[] {this.mainClass});
+            cli.createArg().setValue(this.mainClass);
         }
 
         cli.addArguments(getArguments());
